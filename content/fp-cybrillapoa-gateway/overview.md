@@ -22,7 +22,7 @@ Cybrilla POA performs **KYC and BAV checks** when processing every order. You ma
 
 #### MF Investment Account Creation(MFIA)
 
-To create the purchase orders, MF Investment Account must be created using [FPDocs, MF Investment Account](https://fintechprimitives.com/docs/api/#create-an-mf-investment-account). Please note the following restrictions for `cybrillapoa` gateway:
+To create the purchase orders, MF Investment Account must be created using [FPDocs, MF Investment Account](https://fintechprimitives.com/docs/api/cybrillapoa/#mf-investment-account-object). Please note the following restrictions for `cybrillapoa` gateway:
   * `fourth_tax_residency` is **not supported** for `resident_individual`
   * Only `savings` bank account type is allowed
 
