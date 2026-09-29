@@ -6,11 +6,11 @@ The **FP-Cybrilla POA Gateway** enables you(BuyerApp) to build custom checkout e
 
 ### UPI Payment creation flow:
 
-1. **Create Purchase Order:** When a purchase order is created using the [FPDocs, MF Purchase](https://fintechprimitives.com/docs/api/#create-a-mf-purchase) from FPDocs, the order enters the `under_review` state immediately after creation.
+1. **Create Purchase Order:** When a purchase order is created using the [FPDocs, MF Purchase](https://fintechprimitives.com/docs/api/cybrillapoa/#create-a-mf-purchase) from FPDocs, the order enters the `under_review` state immediately after creation.
 
 2. **Review Completion:** The `cybrillapoa` gateway will asynchronously review the order details in the background. If the review passes, the order is marked as `pending` and `mf_purchase.review_completed` event is delivered. Else, the order is marked as `failed`.
 
-3. **Consent Collection:** Required before payment can be initiated. Once the order is in `pending` state, consent must be obtained from the investor and updated against `mf_purchase` using the [FPDocs, Update MF Purchase](https://fintechprimitives.com/docs/api/#update-a-mf-purchase).
+3. **Consent Collection:** Required before payment can be initiated. Once the order is in `pending` state, consent must be obtained from the investor and updated against `mf_purchase` using the [FPDocs, Update MF Purchase](https://fintechprimitives.com/docs/api/cybrillapoa/#update-a-mf-purchase).
 
 4. **Payment Creation:** After consent updation, utilise your custom checkout screen to enable your investor to choose their UPI payment method choice of Intent(list of UPI apps installed on their mobile device), QR(for desktop or laptop) or Collect request(textbox for them to enter their UPI ID(VPA)) to complete the payment against the order.
 
@@ -82,13 +82,13 @@ The **FP-Cybrilla POA Gateway** enables you(BuyerApp) to build custom checkout e
     ```
     Store the payment ID and move on to the "Order Submission" step.
 
-5. **Order Submission:** Next mark the order as `confirmed` using [FPDocs, Update MF Purchase](https://fintechprimitives.com/docs/api/#update-a-mf-purchase). Once confirmed, the order is submitted to the `cybrillapoa` gateway and upon successful submission, its status becomes `submitted`.
+5. **Order Submission:** Next mark the order as `confirmed` using [FPDocs, Update MF Purchase](https://fintechprimitives.com/docs/api/cybrillapoa/#update-a-mf-purchase). Once confirmed, the order is submitted to the `cybrillapoa` gateway and upon successful submission, its status becomes `submitted`.
 
 6. **Payment Collection:** When the order is `submitted`, based on the user selection in step 4, following steps must be followed:
 
     **Payment via UPI Intent/QR:**
     When the order is `submitted`, you will receive the `payment.updated` event is delivered with the URI. 
-    > Note: To receive `payment.updated` event, you will have to  [FPDocs, Create a Notification webhook](https://fintechprimitives.com/docs/api/#create-a-notification-webhook)
+    > Note: To receive `payment.updated` event, you will have to  [FPDocs, Create a Notification webhook](https://fintechprimitives.com/docs/api/cybrillapoa/#create-a-notification-webhook)
     If the event is not received, as a fallback mechanism, fetch the payment using the ID generated in step 4 and you will receive the URI in the response as follows:
 
     ```json

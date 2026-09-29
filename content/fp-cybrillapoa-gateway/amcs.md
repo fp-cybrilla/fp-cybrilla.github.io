@@ -28,12 +28,12 @@
 27. Navi Mutual Fund
 28. Tata Mutual Fund
 29. Helios Mutual Fund
+30. Baroda BNP Paribas
 
 ## AMCs about to go live
 1. SBI
 2. Franklin
 3. PPFAS 
-4. Baroda BNP Paribas
-5. LIC MF
-6. Mahindra Manulife MF
-7. Angel One MF
+4. LIC MF
+5. Mahindra Manulife MF
+6. Angel One MF

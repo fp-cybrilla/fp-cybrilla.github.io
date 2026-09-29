@@ -12,7 +12,7 @@ Payment must be created after the order(s) are `submitted`. The order will **not
 #### Single order Payment Creation Flow
 
 1. **Create Purchase Order:**
-When a purchase order is created using the [FPDocs, MF Purchase](https://fintechprimitives.com/docs/api/#create-a-mf-purchase), the order enters the `under_review` state immediately after creation.
+When a purchase order is created using the [FPDocs, MF Purchase](https://fintechprimitives.com/docs/api/cybrillapoa/#create-a-mf-purchase), the order enters the `under_review` state immediately after creation.
 
 2. **Review Completion:**
 The `cybrillapoa` gateway asynchronously reviews the order details in the background.  
@@ -21,11 +21,11 @@ Else, the order is marked as `failed`.
 
 3. **Consent Collection:**
 Required before payment can be initiated.  
-Once the order is in `pending` state, consent must be obtained from the investor and updated against `mf_purchase` using the [FPDocs, Update MF Purchase](https://fintechprimitives.com/docs/api/#update-a-mf-purchase).
+Once the order is in `pending` state, consent must be obtained from the investor and updated against `mf_purchase` using the [FPDocs, Update MF Purchase](https://fintechprimitives.com/docs/api/cybrillapoa/#update-a-mf-purchase).
 
 
 4. **Order Submission:**
-Once the consent is updated, mark the order as `confirmed` using [FPDocs, Update MF Purchase](https://fintechprimitives.com/docs/api/#update-a-mf-purchase).  
+Once the consent is updated, mark the order as `confirmed` using [FPDocs, Update MF Purchase](https://fintechprimitives.com/docs/api/cybrillapoa/#update-a-mf-purchase).  
 Once confirmed, the order is submitted to the `cybrillapoa` gateway and its status becomes `submitted`.
 
 5. **Payment Creation:**
@@ -43,7 +43,7 @@ Based on the Netbanking or UPI type chosen (**Intent / QR / Collect**), the inve
 #### Batch order Payment Creation Flow
 
 1. **Create Batch Purchase Order:**
-When a batch purchase order is created using the [FPDocs, MF Batch Purchase](https://fintechprimitives.com/docs/api/#create-batch-purchase-orders-early-access), the batch orders enters the `under_review` state immediately after creation.
+When a batch purchase order is created using the [FPDocs, MF Batch Purchase](https://fintechprimitives.com/docs/api/cybrillapoa/#create-batch-purchase-orders), the batch orders enters the `under_review` state immediately after creation.
 
 2. **Review Completion:**
 The `cybrillapoa` gateway asynchronously reviews the order details in the background.  
@@ -52,11 +52,11 @@ Else, the order is marked as `failed`.
 
 3. **Consent Collection:**
 Required before payment can be initiated.  
-Once the order is in `pending` state, consent must be obtained from the investor and updated against `mf_purchase` using the [FPDocs, Update MF Purchase](https://fintechprimitives.com/docs/api/#update-a-mf-purchase) for each order in the batch individually.
+Once the order is in `pending` state, consent must be obtained from the investor and updated against `mf_purchase` using the [FPDocs, Update MF Purchase](https://fintechprimitives.com/docs/api/cybrillapoa/#update-batch-purchase-orders) for each order in the batch individually.
 
 
 4. **Order Submission:**
-Once the consent is updated, mark the batch orders as `confirmed` using [FPDocs, Update MF Purchase](https://fintechprimitives.com/docs/api/#update-batch-purchase-orders-early-access).  
+Once the consent is updated, mark the batch orders as `confirmed` using [FPDocs, Update MF Purchase](https://fintechprimitives.com/docs/api/cybrillapoa/#update-batch-purchase-orders). 
 Once confirmed, the order is submitted to the `cybrillapoa` gateway and its status becomes `submitted`.
 
 5. **Payment Creation:**
@@ -107,4 +107,4 @@ If the payments fails multiple times, additional retries can be initiated by rep
 
 5. **Webhook Events and Polling:**
     - Use the same payment webhook events as the original flow for monitoring payment retries: `payment.success`, `payment.failed`.
-    - Alternatively, use the [FPDocs, Fetch Payment by ID](https://fintechprimitives.com/docs/api/#fetch-a-payment) endpoint to poll the status.
+    - Alternatively, use the [FPDocs, Fetch Payment by ID](https://fintechprimitives.com/docs/api/cybrillapoa/#fetch-a-payment) endpoint to poll the status.
