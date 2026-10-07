@@ -13,7 +13,7 @@ If you are using the code snippet (Option 2), the URL parameters will not affect
 
 #### Option 1: Enable UPI intent using URL parameters (recommended)
 
-You can enable UPI intent options in the payment checkout page by passing query parameters in the Token URL returned by [Create Payment](https://fintechprimitives.com/docs/api/#create-a-payment). This avoids the need for the code snippet and works for both FP-RTA tenants, Direct ONDC Buyers and FP-ONDC tenants.
+You can enable UPI intent options in the payment checkout page by passing query parameters in the Token URL returned by [Create Payment](https://fintechprimitives.com/docs/api/#create-a-payment). This avoids the need for the code snippet and works for both FP-RTA tenants.
 
 **Parameters**
 
