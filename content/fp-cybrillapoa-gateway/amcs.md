@@ -29,6 +29,7 @@
 28. Tata Mutual Fund
 29. Helios Mutual Fund
 30. Baroda BNP Paribas
+31. Carnelian Mutual Fund
 
 ## AMCs about to go live
 1. SBI
