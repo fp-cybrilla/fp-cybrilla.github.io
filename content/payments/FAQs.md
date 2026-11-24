@@ -48,7 +48,7 @@ You can reach out to fpsupport@cybrilla.com to enable Razorpay SDK for your FP a
 
 ::::AccordionContent
 
-No. You can create multiple payments against an AMC order ID as long as the order is in `pending` state in RTA gateway and `confirmed` state in BSE gateway.
+No. You can create multiple payments against an AMC order ID as long as the order is in `pending` state in RTA gateway.
 
 ::::EndAccordionContent
 

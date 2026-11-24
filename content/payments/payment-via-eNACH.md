@@ -32,10 +32,10 @@ eNACH payment progresses through various statuses, each representing a specific 
 
 |Status|Behavior|
 |---|---|
-|PENDING|Payment is created but yet to be submitted to payment gateway.|
+|PENDING|Payment is created but yet to be submitted to payment gateway. On the Cybrilla POA Gateway, a UPI Autopay payment also stays `PENDING` while it waits for an NPCI-allowed time window or between automatic retries. See [UPI Autopay debits: timings and retries](/fp-cybrillapoa-gateway/upi-autopay-debits/).|
 |SUBMITTED| Payment request has been submitted to the payment gateway.
 |SUCCESS|Payment is successful. Amount has been successfully deducted from the investor's account but yet to be transferred to the AMC's collection account.|
-|FAILED|Payment failed for some reason.|
+|FAILED|Payment failed. The `failure_code` and `failed_reason` say why; see [Payment failure codes](/payments/payment-errors/).|
 |INITIATED|Transfer of money has been initiated from payment gateway to AMC.|
 |APPROVED| Transfer of money from payment gateway to AMC is successful.|
 

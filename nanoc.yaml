@@ -180,7 +180,9 @@ sidebar:
       - title: Payment Retry
         link: "/fp-cybrillapoa-gateway/payment-retry"
       - title: Mandate based Payments
-        link: "/fp-cybrillapoa-gateway/mandate-payments-usecases"  
+        link: "/fp-cybrillapoa-gateway/mandate-payments-usecases"
+      - title: UPI Autopay Debits and Retries
+        link: "/fp-cybrillapoa-gateway/upi-autopay-debits"    
       - title: Sandbox Simulation
         link: "/fp-cybrillapoa-gateway/sandbox-simulation"
       - title: Capabilities

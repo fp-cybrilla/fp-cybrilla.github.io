@@ -58,12 +58,17 @@ For example, debits for Friday, Saturday, and Sunday will all be settled on Mond
 
 Below is the detailed **UPI Autopay** schedule:
 
-| Time of SIP registration (T day) | Pre-debit notification (T day)     | Debit by (T+1 day)                         |
-|----------------------------------|-------------------------------------|---------------------------------------------|
-| Between 8:00 AM to 4:00 PM                          | Within T+1 hour                   | Between 27-28 hours PM                         |
-| Between 4.01 PM to 11:00 PM                         | Between 11:00 PM to 12:00 AM                 | Between 2:00 AM – 3:00 AM (T+2)                     |
-| 11:59 PM                         | 12:00 AM – 1:00 AM (T+1)            | 3:00 AM – 4:00 AM (T+2)                     |
+| Time of SIP registration (T day) | Pre-debit notification | Debit |
+|----------------------------------|------------------------|-------|
+| 8:00 AM to 10:00 AM | Within 1 hour of registration (T) | 1:00 PM to 2:00 PM (T+1) |
+| 10:00 AM to 1:00 PM | From 1:00 PM (T) | 3:00 PM to 5:00 PM (T+1) |
+| 1:00 PM to 2:00 PM | Within 1 hour of registration (T) | 3:00 PM to 5:00 PM (T+1) |
+| 2:00 PM to 4:00 PM | Within 1 hour of registration (T) | After 9:30 PM (T+1) |
+| 4:01 PM to 11:00 PM | 11:00 PM to 12:00 AM (T) | 12:00 AM to 4:00 AM (T+2) |
+| 11:59 PM | 12:00 AM to 1:00 AM (T+1) | 3:00 AM to 4:00 AM (T+2) |
 
-**Note:** This schedule applies only to **UPI Autopay**.
+The debit is usually attempted about 27 hours after the pre-debit notification. When that time falls in an NPCI restricted window, the debit moves to the end of the window, which is why registrations between 8:00 AM and 10:00 AM are debited from 1:00 PM and those between 2:00 PM and 4:00 PM after 9:30 PM.
+
+**Note:** This schedule applies only to **UPI Autopay**. NPCI does not allow UPI Autopay pre-debit notifications or debits between 10:00 AM and 1:00 PM, or between 5:00 PM and 9:30 PM. If a notification or debit falls in these windows, it is sent from 1:00 PM or 9:30 PM instead. See [UPI Autopay debits: timings and retries](/fp-cybrillapoa-gateway/upi-autopay-debits/).
 
 For **E-NACH**, debit is expected **within 24 hours**, and **there is no pre-debit notification**.

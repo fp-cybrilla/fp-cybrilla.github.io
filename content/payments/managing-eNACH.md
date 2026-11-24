@@ -23,7 +23,6 @@ The maximum limit determines the highest amount that can be debited from the inv
 |------------------|---------------------|---------------------------|----------------------------|
 | Razorpay         |           Rs. 1 Cr  |               Rs. 1 Lakh | Limit is per transaction   |
 | BillDesk         |           Rs. 1 Cr  |               Rs. 1 Lakh | Limit is per day           |
-| BSE              |           Rs. 1 Cr  |                NA         | Limit is per day           |
   
 Setting an appropriate maximum limit for the mandate is crucial as it directly impacts the number of [FP Purchase plans](https://fintechprimitives.com/docs/api/#mf-purchase-plans) that can be processed in a given day and the maximum amount that can be debited for each instalment. 
 
@@ -43,14 +42,12 @@ Upon initiating the [FPDocs, Authorize eNACH/UPI-Autopay mandate](https://fintec
 
 For UPI Autopay, a minimum amount of ₹1 is deducted from the investor's bank account during the authorization process. This amount is typically refunded within 3-5 bank working days. For Razorpay, the default authorization amount is ₹10. However, this amount can vary depending on the chosen pricing model and can be configured accordingly.
 
-> Note: BSE requires a gap of atleast one minute between Mandate creation and authorisation. 
-
 #### eNACH Mandate Cancellation:
 
 
 `Approved` mandates can be cancelled if there is a requirement from the investor, such as a bank change or any other valid reason. To cancel an `Approved` mandate, you can utilize the [FPDocs, Cancel eNACH mandate](https://fintechprimitives.com/docs/api/#cancel-a-mandate) by passing the mandate ID as the request parameter.
 
-For Razorpay and Billdesk, when a mandate is cancelled using the [FPDocs, Cancel eNACH mandate](https://fintechprimitives.com/docs/api/#cancel-a-mandate), the mandate will be cancelled at payment provider's end as well. Even if the Razorpay mandate is deleted outside of FP, FP will mark the mandate as `Cancelled` to maintain accurate mandate status within the system. But for BSE mandates, please cancel the mandate in BSE dashboard before cancelling the mandate in FP. 
+For Razorpay and Billdesk, when a mandate is cancelled using the [FPDocs, Cancel eNACH mandate](https://fintechprimitives.com/docs/api/#cancel-a-mandate), the mandate will be cancelled at payment provider's end as well. Even if the Razorpay mandate is deleted outside of FP, FP will mark the mandate as `Cancelled` to maintain accurate mandate status within the system.
 
 
 ### **Mandate States**
@@ -61,8 +58,7 @@ The mandate progresses through various statuses, each representing a specific st
 
 | Status | Behavior |
 |---|---|
-|  CREATED | The mandate is created in both the FP system and the associated payment gateway(except BSE) but awaits authorization from the investor. |
-|  RECEIVED | Applicable only for BSE mandates. This means that mandate is created at BSE too, but yet to be authorized. |
+|  CREATED | The mandate is created in both the FP system and the associated payment gateway but awaits authorization from the investor. |
 |  APPROVED  | The mandate is approved and ready to be used for creating payments. |
 |  SUBMITTED| The authorization transaction is successful, indicating the investor's consent, but the mandate awaits final approval from the bank. |
 |  REJECTED  | The authorization attempt was completed, but the bank rejected the mandate. Rejected mandates cannot be used for creating payments. |
