@@ -221,7 +221,11 @@ sidebar:
   #     - title: Fetch RTA CAS
   #       link: "/advisory/fetch-rta-cas/"
   #     # Subsection ends here
-  - dropdown_menu_title: General topics
+  - dropdown_menu_title: FP Console
+    dropdown_menu_items: 
+      - title: Overview
+        link: "/console/overview/"
+    dropdown_menu_title: General topics
     dropdown_menu_items: 
       - title: Automated communications with investors
         link: "/pages/workflows/automated-communication/"
