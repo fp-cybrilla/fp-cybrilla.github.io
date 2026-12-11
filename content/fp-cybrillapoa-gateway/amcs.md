@@ -30,6 +30,20 @@
 29. Helios Mutual Fund
 30. Baroda BNP Paribas
 31. Carnelian Mutual Fund
+32. Shriram Mutual Fund
+
+
+List of SIFs currently live on ONDC:
+
+1. Altiva – Edelweiss
+2. Qsif – Quant
+3. Arudha – Bandhan
+4. RedHex – HSBC
+5. Wsif – The Wealth Company
+6. Summit – Invesco
+7. Platinum – Mirae
+8. Titanium – Tata
+9. HSIF – HDFC
 
 ## AMCs about to go live
 1. SBI
