@@ -225,7 +225,7 @@ sidebar:
     dropdown_menu_items: 
       - title: Overview
         link: "/console/overview/"
-    dropdown_menu_title: General topics
+  - dropdown_menu_title: General topics
     dropdown_menu_items: 
       - title: Automated communications with investors
         link: "/pages/workflows/automated-communication/"
