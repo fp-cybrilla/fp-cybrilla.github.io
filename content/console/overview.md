@@ -7,8 +7,6 @@ Console is also where your organization's **root user** (or root users) manages 
 1. **API access credentials:** rotating, revoking and regenerating your client secrets.
 2. **Workforce users:** inviting your team, assigning roles and disabling access.
 
----
-
 ## Environments
 
 Console is available in both FP environments. Each environment is completely separate. Data, users and API credentials in one do not carry over to the other.
@@ -19,8 +17,6 @@ Console is available in both FP environments. Each environment is completely sep
 | **Sandbox** | [console.s.finprim.com](https://console.s.finprim.com/) | Testing your integration with test data |
 
 > **Tip:** Always check which environment you are signed in to before changing credentials or users. A secret rotated in sandbox does not affect production, and vice versa.
-
----
 
 ## What you can do with Console
 
@@ -35,8 +31,6 @@ Console lets your team see the same records your integration creates through the
 | **Investor details** | Investor profiles and related information such as KYC and bank details | *Is this investor's profile complete?* *Which account is this investor linked to?* |
 
 What each person sees depends on who they are: the root user or a workforce user with specific roles. See [Who uses Console](#who-uses-console) below.
-
----
 
 ## Who uses Console
 
@@ -53,8 +47,6 @@ Every tenant has two kinds of Console users.
 > **How many root users?** We recommend a single root user per tenant, so that one accountable person controls your API credentials and team access. If your organization needs more than one, contact FintechPrimitives support to request additional root users. Every root user has the same full permissions.
 
 > **Why this split?** Secret management and user management can affect your whole integration and every team member's access. Keeping them with root users keeps day-to-day work safe: your team can investigate and debug freely without being able to break authentication or change anyone's access.
-
----
 
 ## For root users
 
@@ -87,7 +79,11 @@ Apps listed under **Fintech primitive default apps** are managed by FintechPrimi
 
 > **Rule of thumb:** Rotate is the safe default. Use Regenerate only when you cannot wait, for example when the secret has been exposed.
 
-#### Rotate a secret (recommended)
+:Tabs
+
+::TabTitle Rotate (recommended)
+
+:::TabContent
 
 1. In **Tenant apps**, find the app and select **Rotate secret**.
 2. Read the timeline in the dialog: when the new secret is created, how long both secrets keep working, and the exact date and time the old secret stops.
@@ -98,7 +94,11 @@ Apps listed under **Fintech primitive default apps** are managed by FintechPrimi
 
 Only one rotation can be in progress at a time. You can rotate again once the old secret expires or you revoke it.
 
-#### Revoke the old secret
+:::EndTabContent
+
+::TabTitle Revoke old secret
+
+:::TabContent
 
 Use this to finish a rotation before the 24 hours are up, once you are sure every app has switched to the new secret.
 
@@ -108,7 +108,11 @@ Use this to finish a rotation before the 24 hours are up, once you are sure ever
 
 The old secret stops working immediately. This cannot be undone.
 
-#### Regenerate a secret (emergency only)
+:::EndTabContent
+
+::TabTitle Regenerate (emergency)
+
+:::TabContent
 
 Use this only if a secret has been leaked or compromised and you cannot wait for a rotation.
 
@@ -117,6 +121,10 @@ Use this only if a secret has been leaked or compromised and you cannot wait for
 3. Type the app name exactly as shown, and confirm.
 4. **Copy the new secret and store it securely.** Soon it will be shown only once, so save it now.
 5. Update the new secret in all your apps as soon as possible to restore access.
+
+:::EndTabContent
+
+:EndTabs
 
 #### Good practices for secrets
 
@@ -165,8 +173,6 @@ A disabled user can no longer sign in to Console.
 
 As a root user you can see everything in Console, including all orders, payments and investor details. See [Look up and debug your platform activity](#look-up-and-debug-your-platform-activity).
 
----
-
 ## For workforce users
 
 Your Console access is set by the roles a root user assigned to you. Depending on those roles you can:
@@ -177,27 +183,88 @@ Your Console access is set by the roles a root user assigned to you. Depending o
 
 If you can't see a section you need, ask your organization's root user to review your roles. Workforce users can't change their own roles, manage other users or manage API credentials.
 
----
+## FAQs
 
-## FAQ
+::AccordionItem
 
-**I lost a new secret before saving it. Can I see it again?**
+:::AccordionTitle I lost a new secret before saving it. Can I see it again?
+
+::::AccordionContent
+
 For now, yes: a root user can reveal it from the app's row in **Manage API access credentials**. In a future update, secrets will be shown only once, when they are created. After that, a lost secret can't be recovered, and you will need to rotate it (or, if a rotation is already in progress, revoke the old secret first and then rotate).
 
-**Can my organization have more than one root user?**
+::::EndAccordionContent
+
+::EndAccordionItem
+
+::AccordionItem
+
+:::AccordionTitle Can my organization have more than one root user?
+
+::::AccordionContent
+
 Yes, on request, but we recommend just one. Contact FintechPrimitives support if you need additional root users.
 
-**Why is "Rotate secret" unavailable?**
+::::EndAccordionContent
+
+::EndAccordionItem
+
+::AccordionItem
+
+:::AccordionTitle Why is "Rotate secret" unavailable?
+
+::::AccordionContent
+
 A rotation is already in progress for that app. It becomes available again once the old secret expires or you revoke it. The status column shows when the old secret stops.
 
-**Why is "Revoke old secret" unavailable?**
+::::EndAccordionContent
+
+::EndAccordionItem
+
+::AccordionItem
+
+:::AccordionTitle Why is "Revoke old secret" unavailable?
+
+::::AccordionContent
+
 There is no old secret to revoke. It only becomes available after you rotate.
 
-**My integration started failing with authentication errors.**
+::::EndAccordionContent
+
+::EndAccordionItem
+
+::AccordionItem
+
+:::AccordionTitle My integration started failing with authentication errors.
+
+::::AccordionContent
+
 Check whether the app's secret was recently rotated, revoked or regenerated, and make sure every system uses the current secret.
 
-**Do sandbox and production share users or secrets?**
+::::EndAccordionContent
+
+::EndAccordionItem
+
+::AccordionItem
+
+:::AccordionTitle Do sandbox and production share users or secrets?
+
+::::AccordionContent
+
 No. Each environment has its own users and its own API credentials.
 
-**I'm a workforce user and need access to another section.**
-Ask your organization's root user to update your roles in User management.
+::::EndAccordionContent
+
+::EndAccordionItem
+
+::AccordionItem
+
+:::AccordionTitle I'm a workforce user and need access to another section.
+
+::::AccordionContent
+
+Ask your organization's root user to update your roles in **User management**.
+
+::::EndAccordionContent
+
+::EndAccordionItem
