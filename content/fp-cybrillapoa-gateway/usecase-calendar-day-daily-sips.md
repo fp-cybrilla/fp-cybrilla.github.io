@@ -54,7 +54,7 @@ For example, debits for Friday, Saturday, and Sunday will all be settled on Mond
 
 ---
 
-#### **Q. If the SIP is created today at 9 PM and FOT = false, when will the debit happen?**
+#### **Q. If FOT = true and the first instalment is paid using the UPI Autopay mandate, when will the debit happen?**
 
 Below is the detailed **UPI Autopay** schedule:
 
@@ -69,6 +69,6 @@ Below is the detailed **UPI Autopay** schedule:
 
 The debit is usually attempted about 27 hours after the pre-debit notification. When that time falls in an NPCI restricted window, the debit moves to the end of the window, which is why registrations between 8:00 AM and 10:00 AM are debited from 1:00 PM and those between 2:00 PM and 4:00 PM after 9:30 PM.
 
-**Note:** This schedule applies only to **UPI Autopay**. NPCI does not allow UPI Autopay pre-debit notifications or debits between 10:00 AM and 1:00 PM, or between 5:00 PM and 9:30 PM. If a notification or debit falls in these windows, it is sent from 1:00 PM or 9:30 PM instead. See [UPI Autopay debits: timings and retries](/fp-cybrillapoa-gateway/upi-autopay-debits/).
+**Note:** This schedule applies only when **FOT = true** and the first instalment is paid using the **UPI Autopay** mandate. NPCI does not allow UPI Autopay pre-debit notifications or debits between 10:00 AM and 1:00 PM, or between 5:00 PM and 9:30 PM. If a notification or debit falls in these windows, it is sent from 1:00 PM or 9:30 PM instead. See [UPI Autopay debits: timings and retries](/fp-cybrillapoa-gateway/upi-autopay-debits/).
 
 For **E-NACH**, debit is expected **within 24 hours**, and **there is no pre-debit notification**.

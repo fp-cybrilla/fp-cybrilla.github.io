@@ -69,7 +69,7 @@ You can now use mandates directly for lumpsum payments, which is especially usef
 
 The gateway allows you to retry mandate-based payments without recreating the order. This is useful when a debit fails due to reasons like insufficient balance.
 
-> **UPI Autopay SIP debits are retried automatically first.** FP retries a failed UPI Autopay instalment debit up to 3 times on the same day (9 AM, 2 PM, 4 PM, 10 PM IST) and keeps the payment `PENDING` meanwhile. You receive `payment.failed` only after those retries are used up, or straight away for failures that cannot succeed on a retry. See [UPI Autopay debits: timings and retries](/fp-cybrillapoa-gateway/upi-autopay-debits/). The flow below applies after the payment is `FAILED`.
+> **UPI Autopay SIP debits are retried automatically first.** FP retries a failed UPI Autopay instalment debit up to 3 times and keeps the payment `PENDING` meanwhile. The payment is marked `FAILED` only if all 3 retries fail, or straight away for failures that cannot succeed on a retry. See [UPI Autopay debits: timings and retries](/fp-cybrillapoa-gateway/upi-autopay-debits/). The flow below applies after the payment is `FAILED`.
 
 **A retry can be initiated when:**
 * The previous payment attempt is `FAILED`.

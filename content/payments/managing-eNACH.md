@@ -22,7 +22,7 @@ The maximum limit determines the highest amount that can be debited from the inv
 | Payment Gateway  | eNACH Maximum Limit | UPI-Autopay Maximum Limit | Remarks                    |
 |------------------|---------------------|---------------------------|----------------------------|
 | Razorpay         |           Rs. 1 Cr  |               Rs. 1 Lakh | Limit is per transaction   |
-| BillDesk         |           Rs. 1 Cr  |               Rs. 1 Lakh | Limit is per day           |
+| BillDesk         |           Rs. 1 Cr  |               Rs. 1 Lakh | Limit is per transaction   |
   
 Setting an appropriate maximum limit for the mandate is crucial as it directly impacts the number of [FP Purchase plans](https://fintechprimitives.com/docs/api/#mf-purchase-plans) that can be processed in a given day and the maximum amount that can be debited for each instalment. 
 
