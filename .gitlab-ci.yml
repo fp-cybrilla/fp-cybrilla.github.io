@@ -1,4 +1,4 @@
-image: ruby:2.7
+image: ruby:3.3-bookworm
 
 stages:
   - preview
@@ -11,7 +11,9 @@ cache:
     - vendor/ruby
 
 before_script:
-  - bundle install --without nanoc -j $(nproc) --path vendor/ruby
+  - bundle config set --local path 'vendor/ruby'
+  - bundle config set --local without 'nanoc'
+  - bundle install -j $(nproc)
   - bundle exec nanoc
   - bundle exec nanoc check --deploy
 
@@ -27,11 +29,19 @@ preview:
       - vendor/ruby
       - .npm/
   script:
-    - curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
+    # Fail the job on any error, including failures inside pipes
+    - set -euo pipefail
+    # Download the NodeSource setup script to a file (instead of piping to bash) so a failed download stops the job
+    - curl -fsSL https://deb.nodesource.com/setup_22.x -o nodesource_setup.sh
+    - bash nodesource_setup.sh
     - apt-get install -y nodejs curl jq
+    - node --version
+    - 'node --version | grep -q "^v22\."'
     - npm ci --cache .npm --prefer-offline
-    - npx netlify deploy --site $NETLIFY_SITE_ID --auth $NETLIFY_AUTH_TOKEN --dir output | tee netlify_output.txt
-    - export DRAFT_URL=$(cat netlify_output.txt | grep 'Draft.*https' | sed -e 's/\x1b\[[0-9;]*m//g' | awk -F " " '{print $NF}')
+    # --no-build deploys the nanoc output as-is; --json prints only the deploy result
+    - npx netlify deploy --site $NETLIFY_SITE_ID --auth $NETLIFY_AUTH_TOKEN --dir output --no-build --json | tee netlify_output.json
+    - DRAFT_URL=$(jq -er '.deploy_url' netlify_output.json)
+    - export DRAFT_URL
       #Edit MR description with a link to latest preview
     - 'curl
         --header "PRIVATE-TOKEN: $GITLAB_API_TOKEN"

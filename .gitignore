@@ -6,3 +6,7 @@ tmp/nanoc
 crash.log
 
 .ruby-version
+vendor/
+.bundle/
+node_modules/
+.npm/

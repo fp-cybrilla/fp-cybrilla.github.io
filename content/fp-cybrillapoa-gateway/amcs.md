@@ -31,6 +31,7 @@
 30. Baroda BNP Paribas
 31. Carnelian Mutual Fund
 32. Shriram Mutual Fund
+33. Bajaj Mutual fund
 
 
 List of SIFs currently live on ONDC:
