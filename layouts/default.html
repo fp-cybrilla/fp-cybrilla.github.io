@@ -3,7 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title><%= @item[:title] %></title>
+    <title><%= ERB::Util.html_escape(@item[:title] ? "#{@item[:title]} | FintechPrimitives Docs" : "FintechPrimitives Docs") %></title>
+    <% if @item[:description] %>
+    <meta name="description" content="<%= ERB::Util.html_escape(@item[:description]) %>" />
+    <% end %>
     <link rel="icon" href="/favicon.ico" />
     <link
       href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap"
@@ -800,7 +803,7 @@
         background-repeat: no-repeat;
       }
 
-      .accordion-title[aria-expanded~="collapsed"]::after {
+      .accordion-title[aria-expanded="true"]::after {
         background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22 fill=%22%232563eb%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M1.646 4.646a.5.5.0 01.708.0L8 10.293l5.646-5.647a.5.5.0 01.708.708l-6 6a.5.5.0 01-.708.0l-6-6a.5.5.0 010-.708z%22/%3E%3C/svg%3E");
         transform: rotate(0deg);
       }
@@ -816,6 +819,98 @@
       .accordion-item:last-child .accordion-content {
         border-top: 1px solid rgba(229, 231, 235, 1);
         border-bottom: 0;
+      }
+
+      /* ---- Links in page prose: WCAG AA contrast (4.5:1) ----
+         The default link colour (#3e74ff) is 4.1:1 on white. Card and button
+         links are left alone; only links inside running text are changed. */
+      .content-top :is(p, li, td, th, dd, blockquote) a:not(.anchor) {
+        color: #2f5fe6;
+      }
+      .content-top :is(p, li, td, th, dd, blockquote) a:not(.anchor):hover {
+        color: #1f45b8;
+      }
+      .dark .content-top :is(p, li, td, th, dd, blockquote) a:not(.anchor) {
+        color: #8aa7ff;
+      }
+      .dark .content-top :is(p, li, td, th, dd, blockquote) a:not(.anchor):hover {
+        color: #b3c6ff;
+      }
+
+      /* ---- Footer: WCAG AA contrast ---- */
+      .footer-copyright p {
+        color: #5f7092;
+      }
+      .dark .footer-copyright p {
+        color: #a5a6a9;
+      }
+      .footer-links a {
+        color: #2f5fe6;
+      }
+      .footer-links a:hover {
+        color: #1f45b8;
+      }
+      .dark .footer-links a {
+        color: #8aa7ff;
+      }
+      .dark .footer-links a:hover {
+        color: #b3c6ff;
+      }
+
+      /* Tabs share the bar equally instead of sizing to their label. */
+      .tabs-bar .tabs-item {
+        flex: 1 1 0;
+        max-width: 12rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+        text-align: center;
+      }
+
+      /* Keep the page still when an FAQ opens or closes. */
+      .accordion-item,
+      .accordion-content {
+        overflow-anchor: none;
+      }
+      .dark .accordion,
+      .dark .accordion-item:not(:last-child) .accordion-title,
+      .dark .accordion-content,
+      .dark .accordion-item:last-child .accordion-content {
+        border-color: #34373e;
+      }
+      .dark .accordion-title {
+        background: #2a2d34;
+        color: #e6e7e9;
+      }
+      .dark .accordion-title.open {
+        background: #34373e;
+        color: #ffffff;
+      }
+      .dark .accordion-title::after {
+        filter: invert(1);
+      }
+      .dark .accordion-title[aria-expanded="true"]::after {
+        filter: invert(1) hue-rotate(180deg);
+      }
+      .accordion-title:focus-visible {
+        outline: 2px solid #2f5fe6;
+        outline-offset: -2px;
+      }
+      .dark .accordion-title:focus-visible {
+        outline-color: #8aa7ff;
+      }
+
+      @media print {
+        .accordion-content.hidden {
+          display: block;
+        }
+        .sidebar,
+        .site-header {
+          display: none;
+        }
+        #main {
+          left: 0;
+          width: 100%;
+        }
       }
     </style>
     <script src="https://fpappstest.io/embed/fpappsWrapper.js" defer></script>
@@ -997,12 +1092,14 @@
           document.querySelector("body").classList.toggle("overflow-hidden");
         });
 
+      // The search box is hidden (see layouts/partials/header.html), so these
+      // elements may not exist.
       document
         .querySelector(".toggle-search")
-        .addEventListener("click", (event) => {
+        ?.addEventListener("click", (event) => {
           event.preventDefault();
 
-          document.querySelector(".mobile-search").classList.add("show");
+          document.querySelector(".mobile-search")?.classList.add("show");
         });
 
       function closeSearch() {
@@ -1101,22 +1198,39 @@
     </script>
 
     <script>
-      document.querySelectorAll(".accordion-title").forEach((accordion) => {
-        accordion.addEventListener("click", () => {
-          if (accordion.getAttribute("aria-expanded") === "collapse") {
-            accordion.setAttribute("aria-expanded", "collapsed");
-            accordion.classList.add("open");
-          } else {
-            accordion.setAttribute("aria-expanded", "collapse");
-            accordion.classList.remove("open");
-          }
+      // FAQ accordions. Opening or closing one must not move the page: keep the
+      // clicked title at the same place in the viewport.
+      document.querySelectorAll(".accordion-title").forEach((title) => {
+        const content = title.nextElementSibling;
+        if (!content) return;
 
-          if (accordion.nextElementSibling.classList.contains("hidden")) {
-            accordion.nextElementSibling.classList.remove("hidden");
-            accordion.nextElementSibling.classList.add("block");
-          } else {
-            accordion.nextElementSibling.classList.remove("block");
-            accordion.nextElementSibling.classList.add("hidden");
+        title.setAttribute("role", "button");
+        title.setAttribute("tabindex", "0");
+        title.setAttribute("aria-expanded", "false");
+
+        function toggle() {
+          const open = content.classList.contains("hidden");
+          const topBefore = title.getBoundingClientRect().top;
+
+          content.classList.toggle("hidden", !open);
+          content.classList.toggle("block", open);
+          title.classList.toggle("open", open);
+          title.setAttribute("aria-expanded", open ? "true" : "false");
+
+          const shift = title.getBoundingClientRect().top - topBefore;
+          if (shift !== 0) {
+            window.scrollBy(0, shift);
+          }
+        }
+
+        title.addEventListener("click", (event) => {
+          event.preventDefault();
+          toggle();
+        });
+        title.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            toggle();
           }
         });
       });

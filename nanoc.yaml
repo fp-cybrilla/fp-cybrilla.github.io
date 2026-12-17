@@ -225,6 +225,12 @@ sidebar:
     dropdown_menu_items: 
       - title: Overview
         link: "/console/overview/"
+      - title: Manage API access credentials
+        link: "/console/manage-api-credentials/"
+      - title: Manage workforce users
+        link: "/console/manage-workforce-users/"
+      - title: FAQs
+        link: "/console/faqs/"
   - dropdown_menu_title: General topics
     dropdown_menu_items: 
       - title: Automated communications with investors
